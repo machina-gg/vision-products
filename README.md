@@ -114,6 +114,9 @@ pnpm dev
 
 The site will be available at `http://localhost:4321/vision-products/`
 
+`astro` の依存のうち `svgo` は、このサイトで使っていないため `package.json` の `pnpm.overrides`（`"astro>svgo": "-"`）で外している。
+SVG の最適化（`svgoOptimizer`）を使うときは、この指定を消してから `pnpm install` する。
+
 ### Commands
 
 | Command                                                                 | Action                                                                         |
