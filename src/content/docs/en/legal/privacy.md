@@ -26,7 +26,8 @@ The following information is stored in Chrome's `chrome.storage.local`:
 - **Schedules**: names, time ranges, days of the week, and the style to use
 - **New tab display**: your goal text, supporting text, colors, fonts, backgrounds, saved styles, and background images you upload
 - **Other settings**: notifications, the hold time for unblocking, password protection settings, whether you agreed to usage statistics and when you chose, when you closed the support prompt, and whether you opened the support page
-- **Usage statistics identifiers**: a random ID and session information, created only if you agree to usage statistics
+- **Time limit notification records**: the domains of sites you were notified about and the dates, so that the same notification is not repeated on the same day
+- **Information for usage statistics**: a random ID, session information, and the date the version and display language were last sent, stored only if you agree to usage statistics
 
 Your password is stored as a hash (SHA-256), not as the original text.
 
@@ -82,7 +83,7 @@ VisionFocus's use of information received from Google APIs will adhere to the [C
 
 ## Your Choices
 
-- **Withdraw consent to usage statistics**: turn off "Share anonymous usage statistics" under "Data & Privacy" on the Settings tab, and nothing more will be sent. Statistics already sent are not deleted automatically when you turn this off. The random ID stays on your device until you remove VisionFocus from Chrome, and the same ID is used if you agree again
+- **Withdraw consent to usage statistics**: turn off "Share anonymous usage statistics" under "Data & Privacy" on the Settings tab, and nothing more will be sent. The information stored on your device for usage statistics (the random ID, session information, and the date of the last send) is all deleted at the same time. If you agree again, a new ID is created. Statistics already sent are not deleted automatically when you turn this off
 - **View and change**: you can view and change your registered sites, schedules, styles, and settings in the extension
 - **Export**: use "Settings Backup" on the Settings tab to save your registered sites, schedules, styles, and settings as a JSON file. On the Analytics tab, you can save your records as CSV files
 
