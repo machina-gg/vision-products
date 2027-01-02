@@ -26,7 +26,7 @@ The following information is stored in Chrome's `chrome.storage.local`:
 - **Schedules**: names, time ranges, days of the week, and the style to use
 - **New tab display**: your goal text, supporting text, colors, fonts, backgrounds, saved styles, and background images you upload
 - **Other settings**: notifications, the hold time for unblocking, password protection settings, whether you agreed to usage statistics and when you chose, when you closed the support prompt, and whether you opened the support page
-- **Time limit notification records**: the domains of sites you were notified about and the dates, so that the same notification is not repeated on the same day
+- **Time limit notification records**: the domains of sites you were notified about and the date of the last notification for each, so that the same notification is not repeated on the same day
 - **Information for usage statistics**: a random ID, session information, and the date the version and display language were last sent, stored only if you agree to usage statistics
 
 Your password is stored as a hash (SHA-256), not as the original text.
@@ -77,8 +77,9 @@ VisionFocus's use of information received from Google APIs will adhere to the [C
 ## Retention and Deletion
 
 - **Records for each site**: records older than 365 days are deleted by a periodic process
-- **Delete all records**: press "Reset" on the Analytics tab to delete all records of time spent, blocks, and unblocks
-- **Delete one site's records**: when you stop tracking a site on the Analytics tab, its records are deleted too. If the site is blocked, remove it from the block list first
+- **Time limit notification records**: deleted by a periodic process after the date changes
+- **Delete all records**: press "Reset" on the Analytics tab to delete all records of time spent, blocks, and unblocks, and all time limit notification records
+- **Delete one site's records**: when you stop tracking a site on the Analytics tab, its records and its time limit notification record are deleted too. The same applies to sites that are no longer registered after you import a settings file. Removing a site from the block list alone does not delete them. If a site is blocked, remove it from the block list first, and then stop tracking it
 - **Delete all data**: removing VisionFocus from Chrome deletes the data stored on your device. Files you have exported remain
 
 ## Your Choices
