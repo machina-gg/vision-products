@@ -5,97 +5,105 @@ description: Privacy Policy for the VisionFocus Chrome Extension
 
 # Privacy Policy
 
-**Last updated: February 15, 2026**
+**Last updated: January 2, 2027**
 
-This Privacy Policy explains how VisionFocus ("we") handles information when you use the Chrome extension.
+This Privacy Policy explains what information VisionFocus, a Chrome extension provided by machina.gg ("we", "us", "our"), handles, how that information is used, and where it goes.
+
+## Key Points
+
+- Your settings and records are stored on your device, in Chrome's storage area for extensions
+- Usage statistics are sent to Google Analytics 4 only if you agree. You can withdraw your consent at any time
+- All features are free. VisionFocus itself never handles payment information
 
 ## Information We Collect
 
-VisionFocus is designed with privacy at its core. We handle only the minimum information necessary to provide our service.
+### Information Stored on Your Device
 
-### Local Data Storage
+The following information is stored in Chrome's `chrome.storage.local`:
 
-All settings including blocked sites, timer settings, and vision statements are stored **on your device only** using Chrome's `chrome.storage.local` API. This includes:
+- **Registered sites**: the domains you block, allow, or track, when you added them, daily time limits, and settings for hiding parts of YouTube
+- **Records for each site**: for each registered site, the time spent per day (the number of seconds its pages were visible), the number of times it was blocked, and the number of times you unblocked it
+- **Schedules**: names, time ranges, days of the week, and the style to use
+- **New tab display**: your goal text, supporting text, colors, fonts, backgrounds, saved styles, and background images you upload
+- **Other settings**: notifications, the hold time for unblocking, password protection settings, whether you agreed to usage statistics and when you chose, when you closed the support prompt, and whether you opened the support page
+- **Time limit notification records**: the domains of sites you were notified about and the date of the last notification for each, so that the same notification is not repeated on the same day
+- **Information for usage statistics**: a random ID, session information, and the date the version and display language were last sent, stored only if you agree to usage statistics
 
-- URLs of blocked websites
-- Timer settings and user preferences
-- Daily vision statements
-- Extension settings
+Your password is stored as a hash (SHA-256), not as the original text.
 
-**None of this data is ever transmitted outside your device.**
+The host name of the last blocked site and the reason it was blocked are kept in `chrome.storage.session` (temporary, in-memory storage) so that the block screen can show them. They are cleared when you close the browser.
 
-### Payment Information
+### How Page URLs Are Handled
 
-If you purchase VisionFocus Premium:
+VisionFocus reads the URLs of the pages you open, within the extension, to decide whether to block them and to measure time spent. Time spent and block counts are saved only for registered sites. Nothing is recorded for sites you have not registered, or for allowed sites whose recording is turned off. Page URLs and page content are never sent outside your device.
 
-- Payments are processed by **Stripe** through ExtensionPay
-- We never store or view your credit card information
-- Card information is handled according to Stripe's Privacy Policy: [https://stripe.com/privacy](https://stripe.com/privacy)
-- We only receive notification that payment was completed
+### Usage Statistics Sent Only with Your Consent
 
-### Usage Analytics
+VisionFocus asks whether you want to send usage statistics when you first open the popup or the settings page. Nothing is sent until you choose to allow it. If you agree, the following is sent to Google Analytics 4:
 
-VisionFocus **does not use** Google Analytics or any other analytics services. We do not collect usage statistics, browsing behavior, or telemetry data.
+| When                                                                                                                                                                                                            | What is sent                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| While Chrome is running, at most once a day (based on your device's date)                                                                                                                                       | The extension version and display language (Japanese or English)            |
+| When you add or remove a site on the block list, create a schedule or turn one on or off, create or apply a style, export a CSV file, upload a background image, download a wallpaper, or open the support page | The name of the feature you used                                            |
+| When a background image upload fails                                                                                                                                                                            | The type of error                                                           |
+| In all of the cases above                                                                                                                                                                                       | A random ID, a session ID (the time the session started), and a fixed value |
+
+**What is not sent**: which sites you registered, blocked, or unblocked (including domain names and any value calculated from them), page URLs, browsing history, time spent, block counts, goal text, style names and images, schedule contents, and your password or its hash.
+
+Because of how internet communication works, your IP address and information such as your browser type also reach Google when statistics are sent.
 
 ## How We Use Information
 
-Since all data is stored locally:
+- **Information on your device**: used to block sites, apply time limits and notifications, display the new tab page, and show analytics and reports
+- **Usage statistics**: used to understand which features are used, find problems, and decide which languages and versions to support, so that we can improve VisionFocus
 
-- We cannot access your block list
-- We cannot view your vision statements
-- We cannot track your browsing behavior
-- We do not share information with third parties (because we don't collect it)
+We do not use this information to show ads or to determine creditworthiness, and we do not sell it.
 
-## Data Security
+## Who Information Is Shared With
 
-Your data is protected by Chrome's built-in security mechanisms:
+VisionFocus does not send data to servers of our own. Information goes outside your device only in these cases:
 
-- Local storage is sandboxed within Chrome's extension system
-- No data transmission means no interception risk
-- Data security is equivalent to your Chrome browser profile
+- **Google (Google Analytics 4)**: if you agree to usage statistics, the items in the table above are sent. Google handles them under the [Google Privacy Policy](https://policies.google.com/privacy)
+- **X**: when you press "Share to X" on the Analytics tab, an image of the chart is copied to your clipboard and the X posting page opens. The prepared text contains your total block count, your total time spent, and the domain name of your most blocked site, and it reaches X as soon as the posting page opens. You choose on X whether to post it
+- **Google Forms**: opens when you press "Send us feedback" in Help. We receive what you enter and submit in the form through Google Forms
+- **Buy Me a Coffee**: pressing the support button opens our support page. It never opens unless you press the button. Payment details are entered on Buy Me a Coffee and are not handled by VisionFocus
 
-## Third-Party Services
+Once you open an external page, that service's own privacy policy applies.
 
-### ExtensionPay (Stripe)
+## Compliance with Chrome Web Store Policies
 
-Premium subscriptions use ExtensionPay, which integrates with Stripe to process payments. When you make a payment:
+VisionFocus's use of information received from Google APIs will adhere to the [Chrome Web Store User Data Policy, including the Limited Use requirements](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
 
-- Stripe collects and processes your payment information
-- ExtensionPay verifies subscription status
-- We only receive notification that payment was completed
+## Retention and Deletion
 
-For more details, see:
+- **Records for each site**: records older than 365 days are deleted by a periodic process
+- **Time limit notification records**: deleted by a periodic process after the date changes
+- **Delete all records**: press "Reset" on the Analytics tab to delete all records of time spent, blocks, and unblocks, and all time limit notification records
+- **Delete one site's records**: when you stop tracking a site on the Analytics tab, its records and its time limit notification record are deleted too. The same applies to sites that are no longer registered after you import a settings file. Removing a site from the block list alone does not delete them. If a site is blocked, remove it from the block list first, and then stop tracking it
+- **Delete all data**: removing VisionFocus from Chrome deletes the data stored on your device. Files you have exported remain
 
-- Stripe Privacy Policy: [https://stripe.com/privacy](https://stripe.com/privacy)
-- ExtensionPay Privacy Policy: [https://extensionpay.com/privacy](https://extensionpay.com/privacy)
+## Your Choices
 
-## Your Rights
+- **Withdraw consent to usage statistics**: turn off "Share anonymous usage statistics" under "Data & Privacy" on the Settings tab, and nothing more will be sent. The information stored on your device for usage statistics (the random ID, session information, and the date of the last send) is all deleted at the same time. If you agree again, a new ID is created. Statistics already sent are not deleted automatically when you turn this off
+- **View and change**: you can view and change your registered sites, schedules, styles, and settings in the extension
+- **Export**: use "Settings Backup" on the Settings tab to save your registered sites, schedules, styles, and settings as a JSON file. On the Analytics tab, you can save your records as CSV files
 
-Since all data is stored on your device, you have full control:
+## Data Protection
 
-- **Access**: All data can be viewed from the extension's settings
-- **Deletion**: Uninstalling the extension will also delete all local data
-- **Export**: You can manually copy settings at any time
-- **Modification**: Edit or delete at any time through the extension interface
+- Data on your device is kept in Chrome's storage area for extensions. VisionFocus does not add its own encryption, so please keep other people from using your device and Chrome profile
+- Usage statistics are sent over an encrypted connection (HTTPS)
 
 ## Age Restrictions
 
-VisionFocus is not intended for children under 13. We do not intentionally collect personal information from children under 13.
+VisionFocus is not intended for children under 13.
 
 ## Policy Changes
 
-This Privacy Policy may be updated from time to time. For significant changes, we will notify you by:
-
-- Updating the "Last updated" date
-- Showing a notification in the extension (for major changes)
+When we change this Privacy Policy, we update this page and its "Last updated" date.
 
 ## Contact Us
 
-For questions about this Privacy Policy:
+If you have questions about this Privacy Policy, please contact us below. Anyone can read GitHub Issues, so please do not include personal information there.
 
 - GitHub Issues: [https://github.com/machina-gg/vision-focus/issues](https://github.com/machina-gg/vision-focus/issues)
 - Email: privacy@machina.gg
-
-## Summary
-
-VisionFocus stores all data on your device only. We do not collect, transmit, or share personal information. Payments are processed securely by Stripe. Your privacy is our top priority.
